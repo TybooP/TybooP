@@ -208,8 +208,8 @@ function drop(cancel){const d=G&&G.drag;if(!d)return;G.drag=null;if(G.fall||G.wi
   if(d.id[0]==='f'){const f=G.foot[k];if(cancel)return;let b=null,bs=17;for(const h of G.W.H){if(h.gone)continue;const q=Math.hypot(h.x-f.x,h.y-f.y);if(q<bs){bs=q;b=h}}
     if(b){f.h=b;f.on=1;f.x=b.x;f.y=b.y}else if(f.y>132&&G.c.y>30||ledgeAt(f)||steep()<1.6)f.on=1;else return hint('Too steep to stand on bare rock. Find a foothold.',1.6);
     snd(b?130:100,.06,'square',.05);if(d.moved)done1('foot');return}
-  const T=target(k);if(T)hold1(k,T,1-Math.hypot(T.x-G.hand[k].x,T.y-G.hand[k].y)/CATCH[T.k]*.5);else{snd(110,.12,'sine',.08,70);if(!cancel)hint('Missed the hold.',1)}}
-function target(k){const p=G.hand[k],o=G.hand[other(k)].h;let b=null,bs=9;for(const h of G.W.H){if(!canHold(h,o))continue;const q=Math.hypot(h.x-p.x,h.y-p.y)/CATCH[h.k];if(q<1&&q<bs&&solve([...discs('h'+k),armDisc(k,h)],G.c).bad<2){bs=q;b=h}}return b}
+  const T=target(k);if(T)hold1(k,T,1-Math.hypot(T.x-G.hand[k].x,T.y-G.hand[k].y)/CATCH[T.k]*.5);else{snd(110,.12,'sine',.08,70);if(!cancel){const far=target(k,1)||G.W.H.some(h=>canHold(h,G.hand[other(k)].h)&&Math.hypot(h.x-d.tx,h.y-d.ty)<CATCH[h.k]);hint(far?(d.ty>G.c.y-34?'Too low to pull on. Lower your body first.':'Just out of reach. Step a foot higher first.'):'Missed the hold.',2)}}}
+function target(k,any){const p=G.hand[k],o=G.hand[other(k)].h;let b=null,bs=9;for(const h of G.W.H){if(!canHold(h,o))continue;const q=Math.hypot(h.x-p.x,h.y-p.y)/CATCH[h.k];if(q<1&&q<bs&&(any||solve([...discs('h'+k),armDisc(k,h)],G.c).bad<4)){bs=q;b=h}}return b}
 function done1(w){G.did[w]=1;while(G.tut<3&&G.did[TUT[G.tut][0]]){G.tut++;if(G.tut===3){save.tut=1;store();hint('That is climbing. Straight arms and low hips save grip.',4)}}}
 function hold1(k,T,q){const p=G.hand[k],up=T.y<p.sy;p.h=T;p.x=T.x;p.y=T.y;G.q[k]=q;G.used.add(T);puff(T.x,T.y,q>.85?9:4);snd(q>.85?220:150,.07,'square',.05);buzz(q>.85?12:25);
   if(T.loose&&!T.crack)T.crack=.001;done1('hand');
